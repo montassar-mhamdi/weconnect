@@ -1,0 +1,982 @@
+/* =========================================== */
+/* WECONNECT BLOG - CSS PRINCIPAL */
+/* Version: 2.0 - Design Moderne et Attractif */
+/* =========================================== */
+
+/* =========================================== */
+/* 1. IMPORTATION POLICE MODERNE */
+/* =========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================== */
+/* 2. VARIABLES CSS - Palette de couleurs */
+/* =========================================== */
+:root {
+    /* Couleurs principales */
+    --primary-color: #0d6efd;
+    --primary-dark: #0a58ca;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --green-primary: #93C572;
+    --green-dark: #7AA959;
+    
+    /* Couleurs de fond */
+    --light-bg: #f8f9fa;
+    --dark-bg: #212529;
+    --white: #ffffff;
+    
+    /* Texte */
+    --dark-text: #212529;
+    --muted-text: #6c757d;
+    --light-text: rgba(255,255,255,0.8);
+    
+    /* Paramètres de design */
+    --border-radius: 16px;
+    --border-radius-sm: 8px;
+    --border-radius-lg: 20px;
+    --border-radius-full: 50px;
+    
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s ease;
+    --transition-slow: all 0.5s ease;
+    
+    /* Ombres */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+/* =========================================== */
+/* 3. RESET & BASE STYLES */
+/* =========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    line-height: 1.7;
+    color: var(--dark-text);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+a {
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================================== */
+/* 4. NAVBAR - Navigation principale */
+/* =========================================== */
+.navbar.fixed-top {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95) !important;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm) !important;
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    font-weight: 800 !important;
+    font-size: 1.5rem !important;
+    color: var(--primary-color) !important;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--primary-dark) !important;
+}
+
+.navbar-brand i {
+    color: var(--primary-color);
+}
+
+/* Navigation Links */
+.nav-link {
+    font-weight: 500 !important;
+    color: var(--dark-text) !important;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.25rem;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Badge Admin dans navbar */
+.admin-badge-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 15px;
+    background: linear-gradient(135deg, var(--green-primary), var(--green-dark)) !important;
+    color: white !important;
+    border-radius: var(--border-radius-lg);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(147, 197, 114, 0.3);
+}
+
+.admin-badge-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(147, 197, 114, 0.5);
+    color: white !important;
+}
+
+/* =========================================== */
+/* 5. BOUTON ADMIN FLOTTANT */
+/* =========================================== */
+.admin-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-dark) 100%) !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white !important;
+    font-size: 24px;
+    box-shadow: 0 10px 40px rgba(147, 197, 114, 0.4);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 1000;
+    border: none;
+    text-decoration: none;
+}
+
+.admin-fab:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 20px 60px rgba(147, 197, 114, 0.6);
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 100%) !important;
+    color: white !important;
+}
+
+.admin-fab i {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* =========================================== */
+/* 6. HEADER - Section Hero */
+/* =========================================== */
+header.bg-light {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
+    color: white !important;
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0 !important;
+    margin-top: 76px !important;
+}
+
+header.bg-light::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    animation: float 20s infinite ease-in-out;
+}
+
+header.bg-light::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    animation: float 15s infinite ease-in-out reverse;
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translate(0, 0) rotate(0deg); 
+    }
+    25% { 
+        transform: translate(20px, -20px) rotate(5deg); 
+    }
+    50% { 
+        transform: translate(-10px, 10px) rotate(-3deg); 
+    }
+    75% { 
+        transform: translate(15px, 15px) rotate(3deg); 
+    }
+}
+
+header h1 {
+    font-size: 3.5rem !important;
+    font-weight: 800 !important;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+    color: white !important;
+    margin-bottom: 1rem !important;
+}
+
+header .lead {
+    font-size: 1.3rem !important;
+    font-weight: 400;
+    text-shadow: 1px 2px 5px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1;
+    color: white !important;
+}
+
+/* =========================================== */
+/* 7. MAIN CONTENT - Zone de contenu */
+/* =========================================== */
+main.py-5 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+/* =========================================== */
+/* 8. CARDS ARTICLES - Design moderne */
+/* =========================================== */
+.blog-card {
+    border: none !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: var(--transition);
+    background: white;
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+}
+
+.blog-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: 10;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.blog-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Images des cards */
+.blog-card img {
+    width: 100%;
+    height: 200px !important;
+    object-fit: cover;
+    transition: var(--transition);
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+.blog-card:hover img {
+    transform: scale(1.08);
+}
+
+/* Contenu des cards */
+.blog-card .p-3 {
+    padding: 1.5rem !important;
+}
+
+.blog-card h4 {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    color: var(--dark-text) !important;
+    line-height: 1.4;
+    margin-bottom: 0.75rem !important;
+}
+
+.blog-card p.text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+/* Icônes des cards */
+.blog-card .far,
+.blog-card .fas {
+    transition: var(--transition-fast);
+}
+
+.blog-card .far:hover,
+.blog-card .fas:hover {
+    color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* Animation d'apparition progressive */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.blog-card {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.col-md-6:nth-child(1) .blog-card { animation-delay: 0.1s; }
+.col-md-6:nth-child(2) .blog-card { animation-delay: 0.2s; }
+.col-md-6:nth-child(3) .blog-card { animation-delay: 0.3s; }
+.col-md-6:nth-child(4) .blog-card { animation-delay: 0.4s; }
+.col-md-6:nth-child(5) .blog-card { animation-delay: 0.5s; }
+.col-md-6:nth-child(6) .blog-card { animation-delay: 0.6s; }
+
+/* =========================================== */
+/* 9. BADGES - Catégories avec gradients */
+/* =========================================== */
+.badge {
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--border-radius-full) !important;
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.badge:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.bg-primary { 
+    background: linear-gradient(135deg, #0d6efd, #0a58ca) !important; 
+    color: white !important;
+}
+
+.bg-success { 
+    background: linear-gradient(135deg, #198754, #146c43) !important; 
+    color: white !important;
+}
+
+.bg-warning { 
+    background: linear-gradient(135deg, #ffc107, #ffb300) !important; 
+    color: #000 !important;
+}
+
+.bg-info { 
+    background: linear-gradient(135deg, #0dcaf0, #0aa2c0) !important; 
+    color: #000 !important;
+}
+
+.bg-danger { 
+    background: linear-gradient(135deg, #dc3545, #bb2d3b) !important; 
+    color: white !important;
+}
+
+.bg-secondary { 
+    background: linear-gradient(135deg, #6c757d, #5a6268) !important; 
+    color: white !important;
+}
+
+/* =========================================== */
+/* 10. BUTTONS - Boutons modernes */
+/* =========================================== */
+.btn {
+    padding: 0.65rem 1.5rem !important;
+    border-radius: var(--border-radius-full) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    font-size: 0.85rem !important;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd, #0a58ca) !important;
+    box-shadow: 0 4px 15px rgba(13,110,253,0.3);
+    color: white !important;
+    border: none !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13,110,253,0.4) !important;
+    background: linear-gradient(135deg, #0a58ca, #084298) !important;
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color) !important;
+    color: var(--primary-color) !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color) !important;
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 0.4rem 1rem !important;
+    font-size: 0.8rem !important;
+}
+
+/* =========================================== */
+/* 11. SIDEBAR - Widgets latéraux */
+/* =========================================== */
+.sidebar-widget {
+    background: white !important;
+    border: none !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: var(--transition);
+    padding: 1.5rem !important;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-widget:hover {
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-3px);
+}
+
+.sidebar-widget h4 {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 1.25rem !important;
+    color: var(--dark-text) !important;
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+
+.sidebar-widget h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+    border-radius: 2px;
+}
+
+/* =========================================== */
+/* 12. ARTICLES RÉCENTS */
+/* =========================================== */
+.recent-post {
+    padding: 0.75rem;
+    border-radius: 10px;
+    transition: var(--transition);
+    margin-bottom: 1rem;
+}
+
+.recent-post:hover {
+    background: rgba(13,110,253,0.05);
+    transform: translateX(5px);
+}
+
+.recent-post img {
+    border-radius: var(--border-radius-sm) !important;
+    width: 60px !important;
+    height: 60px !important;
+    object-fit: cover;
+}
+
+.recent-post h5 {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.25rem !important;
+}
+
+.recent-post a.text-dark {
+    transition: var(--transition);
+    color: var(--dark-text) !important;
+}
+
+.recent-post:hover a.text-dark {
+    color: var(--primary-color) !important;
+}
+
+/* =========================================== */
+/* 13. TAGS CATÉGORIES */
+/* =========================================== */
+.tag.btn-light {
+    border-radius: var(--border-radius-full) !important;
+    padding: 0.5rem 1rem !important;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+    transition: var(--transition);
+    border: 2px solid #e9ecef !important;
+    background: white !important;
+    color: var(--dark-text) !important;
+}
+
+.tag.btn-light:hover {
+    background: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================== */
+/* 14. ÉVÉNEMENTS */
+/* =========================================== */
+.sidebar-widget .border-bottom {
+    transition: var(--transition);
+    padding: 1rem 0 !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.sidebar-widget .border-bottom:hover {
+    padding-left: 10px !important;
+    border-left: 3px solid var(--primary-color) !important;
+}
+
+.sidebar-widget h5 {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: var(--dark-text) !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* =========================================== */
+/* 15. FORMULAIRE NEWSLETTER */
+/* =========================================== */
+.input-group .form-control {
+    border-radius: var(--border-radius-full) 0 0 var(--border-radius-full) !important;
+    border: 2px solid #e9ecef !important;
+    padding: 0.75rem 1.25rem !important;
+    transition: var(--transition);
+}
+
+.input-group .form-control:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.15) !important;
+    outline: none;
+}
+
+.input-group .btn {
+    border-radius: 0 var(--border-radius-full) var(--border-radius-full) 0 !important;
+}
+
+/* =========================================== */
+/* 16. FOOTER - Pied de page */
+/* =========================================== */
+footer.bg-dark {
+    background: linear-gradient(135deg, #212529 0%, #343a40 100%) !important;
+    position: relative;
+    padding-top: 3rem !important;
+    padding-bottom: 1.5rem !important;
+}
+
+footer.bg-dark::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--info-color), var(--success-color));
+}
+
+footer h5 {
+    font-weight: 700 !important;
+    margin-bottom: 1.5rem !important;
+    position: relative;
+    padding-bottom: 0.75rem;
+    color: white !important;
+}
+
+footer h5::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+footer h5 i {
+    color: var(--primary-color);
+}
+
+footer a.text-white {
+    transition: var(--transition);
+    display: inline-block;
+    color: var(--light-text) !important;
+}
+
+footer a.text-white:hover {
+    color: var(--primary-color) !important;
+    transform: translateX(5px);
+}
+
+footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+footer p {
+    color: var(--light-text);
+    line-height: 1.7;
+}
+
+/* =========================================== */
+/* 17. ALERTES */
+/* =========================================== */
+.alert {
+    border-radius: var(--border-radius) !important;
+    border: none !important;
+    box-shadow: var(--shadow-sm);
+    padding: 1.25rem !important;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(13,202,240,0.1), rgba(10,162,192,0.1)) !important;
+    color: #055160 !important;
+    border-left: 4px solid var(--info-color) !important;
+}
+
+/* =========================================== */
+/* 18. DROPDOWN MENU */
+/* =========================================== */
+.dropdown-menu {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow-md) !important;
+    padding: 0.5rem !important;
+}
+
+.dropdown-item {
+    border-radius: var(--border-radius-sm) !important;
+    padding: 0.6rem 1rem !important;
+    transition: var(--transition);
+}
+
+.dropdown-item:hover {
+    background: rgba(13,110,253,0.1) !important;
+    color: var(--primary-color) !important;
+    transform: translateX(5px);
+}
+
+.dropdown-divider {
+    margin: 0.5rem 0 !important;
+}
+
+/* =========================================== */
+/* 19. SCROLLBAR PERSONNALISÉE */
+/* =========================================== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #0a58ca, #0aa2c0);
+}
+
+/* =========================================== */
+/* 20. UTILITIES & HELPERS */
+/* =========================================== */
+.text-decoration-none {
+    text-decoration: none !important;
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.text-muted {
+    color: var(--muted-text) !important;
+}
+
+.g-4 {
+    --bs-gutter-y: 1.5rem;
+}
+
+/* =========================================== */
+/* 21. RESPONSIVE DESIGN */
+/* =========================================== */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        background: white;
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        margin-top: 1rem;
+        box-shadow: var(--shadow-sm);
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    header .lead {
+        font-size: 1.1rem !important;
+    }
+    
+    .blog-card h4 {
+        font-size: 1.1rem !important;
+    }
+    
+    .admin-fab {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .navbar-brand {
+        font-size: 1.3rem !important;
+    }
+    
+    header.bg-light {
+        padding: 3rem 0 !important;
+    }
+}
+
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 2rem !important;
+    }
+    
+    .btn {
+        font-size: 0.8rem !important;
+        padding: 0.5rem 1.2rem !important;
+    }
+    
+    .admin-badge-nav {
+        font-size: 11px;
+        padding: 5px 12px;
+    }
+}
+     /* Bouton admin flottant */
+        .admin-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #93C572 0%, #7AA959 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 10px 40px rgba(147, 197, 114, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: none;
+            text-decoration: none;
+        }
+
+        .admin-fab:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 20px 60px rgba(147, 197, 114, 0.6);
+            background: linear-gradient(135deg, #7AA959 0%, #93C572 100%);
+        }
+
+        .admin-fab i {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Badge admin dans la navbar */
+        .admin-badge-nav {
+            background: linear-gradient(135deg, #93C572 0%, #7AA959 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-badge-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(147, 197, 114, 0.4);
+            color: white;
+        }
+
+        .blog-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+        }
+
+        .blog-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .recent-post img {
+            border-radius: 8px;
+            object-fit: cover;
+            height: 60px;
+        }
+
+        .recent-post h5 {
+            font-size: 14px;
+        }
+header.bg-light {
+    background: linear-gradient(135deg,#93C572 0%,#93C572 100%) !important;
+    color: white !important;
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0 !important;
+    margin-top: 76px !important;
+}
+.btn-sm {
+    padding: 0.4rem 1rem !important;
+    font-size: 0.8rem !important;
+}
+.btn-primary {
+    background: linear-gradient(135deg, #93C572 ,#93C572) !important;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+    color: white !important;
+    border: none !important;
+}
+.navbar-brand {
+    font-weight: 800 !important;
+    font-size: 1.5rem !important;
+    color: #93C572 !important;
+    transition: var(--transition);
+}
+
+/* =========================================== */
+/* FIN DU CSS */
+/* =========================================== */
+.btn-outline-danger {
+    --bs-btn-color:#93C572;
+    --bs-btn-border-color:#93C572;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #93C572;
+    --bs-btn-hover-border-color: #93C572;
+    --bs-btn-focus-shadow-rgb: 220, 53, 69;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg:#93C572;
+    --bs-btn-active-border-color: #93C572;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #93C572;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color:#93C572;
+    --bs-gradient: none;
+}

@@ -1,0 +1,472 @@
+/* Styles spécifiques au module Cours - THÈME VIBRANT & COMPLET */
+
+:root {
+    /* Palette Pistache Vibrante */
+    --pistachio: #93C572;
+    --pistachio-light: #B8D8A6;
+    --pistachio-dark: #7aa959;
+    /* Plus saturé */
+    --pistachio-gradient-1: #93C572;
+    --pistachio-gradient-2: #5F8D4E;
+
+    /* Couleurs de base modernisées */
+    --dark: #2c3e50;
+    --text-color: #34495e;
+    --gray: #666;
+    --gray-light: #f7f9fc;
+    --gray-dark: #333;
+    --white: #ffffff;
+
+    /* Effets */
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-soft: 0 10px 40px rgba(147, 197, 114, 0.15);
+    --shadow-hover: 0 20px 50px rgba(147, 197, 114, 0.25);
+    --border-radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animation de fond pour la page Créer un cours */
+body {
+    background: linear-gradient(135deg, #fdfbf7 0%, #ebf8e1 100%);
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+}
+
+/* Animations globales */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Container principal avec effet Glassmorphism (FrontOffice) */
+.project-details-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    margin: 40px auto;
+    max-width: 900px;
+    transition: var(--transition);
+}
+
+.project-details-container:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Titres vibrants */
+h1,
+h2,
+h3 {
+    color: var(--dark);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h1.fade-in {
+    background: linear-gradient(135deg, var(--pistachio-dark), var(--pistachio));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Formulaires modernisés */
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+.form-group:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.form-group:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.form-group:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.form-group:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 1rem;
+    color: var(--dark);
+    transition: var(--transition);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--pistachio);
+    box-shadow: 0 0 0 4px rgba(147, 197, 114, 0.2);
+    outline: none;
+    transform: translateY(-2px);
+}
+
+/* Input File ultra stylisé */
+.form-group input[type="file"] {
+    padding: 12px;
+    background: #f8fdf5;
+    border: 2px dashed var(--pistachio-light);
+    cursor: pointer;
+    border-radius: 12px;
+}
+
+.form-group input[type="file"]:hover {
+    background: #f0f9eb;
+    border-color: var(--pistachio);
+}
+
+/* Boutons Vibrants */
+.btn-primary {
+    background: linear-gradient(135deg, var(--pistachio-gradient-1), var(--pistachio-gradient-2));
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 10px 20px rgba(147, 197, 114, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(147, 197, 114, 0.4);
+}
+
+.btn-secondary,
+.btn-filter {
+    background: transparent;
+    color: var(--gray);
+    border: 2px solid #e0e0e0;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #f5f5f5;
+    color: var(--dark);
+    border-color: #d0d0d0;
+}
+
+/* ========================================= */
+/*       SECTIONS RESTAURÉES (ADMIN)         */
+/* ========================================= */
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f7fa;
+}
+
+.admin-header {
+    background: var(--glass-bg);
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--pistachio-light);
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-soft);
+    border-radius: 0 0 20px 20px;
+}
+
+.admin-header h1 {
+    color: var(--dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.admin-nav .nav-link {
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--gray);
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.admin-nav .nav-link:hover,
+.admin-nav .nav-link.active {
+    background: var(--pistachio-soft);
+    color: var(--pistachio-dark);
+    transform: translateY(-2px);
+}
+
+.table-container {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    margin-top: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table thead {
+    background: linear-gradient(135deg, #f8fdf5, #f0f9eb);
+}
+
+.admin-table th {
+    padding: 18px 25px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--dark);
+    border-bottom: 2px solid var(--pistachio-light);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.admin-table td {
+    padding: 18px 25px;
+    border-bottom: 1px solid #eee;
+    color: var(--text-color);
+}
+
+.admin-table tr:hover {
+    background: #fcfcfc;
+}
+
+.filters-section {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-soft);
+}
+
+.filters-form {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search-input,
+.status-select {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+/* Badges unifiés */
+.badge,
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: inline-block;
+    color: #fff !important;
+}
+
+.badge.en_attente,
+.status-badge.en_attente {
+    background: linear-gradient(135deg, #fcd34d, #f59e0b);
+}
+
+.badge.publie,
+.status-badge.publie,
+.status-badge.status-published {
+    background: linear-gradient(135deg, #6ee7b7, #10b981);
+}
+
+.badge.refuse,
+.status-badge.refuse {
+    background: linear-gradient(135deg, #fca5a5, #ef4444);
+}
+
+.badge.approuve,
+.status-badge.approuve {
+    background: linear-gradient(135deg, #34d399, #059669);
+}
+
+/* Cartes FrontOffice */
+.cours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.cours-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.cours-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--pistachio), var(--pistachio-light));
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.cours-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(147, 197, 114, 0.2);
+}
+
+.cours-card:hover::before {
+    opacity: 1;
+}
+
+.cours-card h3 {
+    margin-top: 10px;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.cours-meta {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.cours-actions {
+    margin-top: 20px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 60px;
+    color: var(--gray);
+}
+
+.no-results i {
+    font-size: 3rem;
+    color: var(--pistachio-light);
+    margin-bottom: 20px;
+}
+
+/* Actions Admin (Boutons miniatures) */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    color: white;
+}
+
+.btn-publish {
+    background: linear-gradient(135deg, var(--pistachio-gradient-1), var(--pistachio-gradient-2));
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, #ff7e7e, #d32f2f);
+}
+
+.btn-action:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .project-details-container {
+        padding: 25px;
+        margin: 20px auto;
+    }
+
+    h1.fade-in {
+        font-size: 2rem;
+    }
+
+    .filters-form {
+        flex-direction: column;
+    }
+
+    .admin-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cours-grid {
+        grid-template-columns: 1fr;
+    }
+}

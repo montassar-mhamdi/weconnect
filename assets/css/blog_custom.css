@@ -1,0 +1,254 @@
+/* ==========================================================================
+   WECONNECT - BLOG CUSTOM STYLES
+   Respects Global Theme: --pistachio, --dark, Inter font
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL VARIABLES & ANIMATIONS
+   -------------------------------------------------------------------------- */
+:root {
+    --pistachio: #93C572;
+    --pistachio-dark: #7AA959;
+    --pistachio-soft: #E8F4E0;
+    --dark: #1A1A1A;
+    --gray: #666666;
+    --white: #FFFFFF;
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-soft {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. FRONT OFFICE - BLOG CARD INTERACTIVITY
+   -------------------------------------------------------------------------- */
+
+/* Container Animation */
+.blog-card-container {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+/* Staggered animation delay for grid items */
+.blog-card-container:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.blog-card-container:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.blog-card-container:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.blog-card-container:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.blog-card-container:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.blog-card-container:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.nav-card {
+    border: none !important;
+    /* Remove native border if needed */
+    background: var(--white);
+    transition: var(--transition) !important;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 15px 30px rgba(147, 197, 114, 0.2) !important;
+    z-index: 2;
+}
+
+/* Image Zoom Effect */
+.nav-card .position-relative {
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+}
+
+.nav-card img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.nav-card:hover img {
+    transform: scale(1.08) !important;
+}
+
+/* Badge Styling */
+.badge.bg-white {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: var(--pistachio-dark) !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(147, 197, 114, 0.2) !important;
+}
+
+/* Read More Link */
+.btn-link {
+    color: var(--pistachio-dark) !important;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.btn-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--pistachio-dark);
+    transition: var(--transition);
+}
+
+.nav-card:hover .btn-link::after {
+    width: 100%;
+}
+
+/* Search Bar Polish */
+.search-container {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--pistachio-soft);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pistachio) !important;
+    box-shadow: 0 0 0 0.25rem rgba(147, 197, 114, 0.25) !important;
+}
+
+/* Pagination */
+.page-link {
+    color: var(--dark) !important;
+    border: none !important;
+    font-weight: 600;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 5px;
+    border-radius: 50% !important;
+    transition: var(--transition);
+}
+
+.page-link:hover {
+    background-color: var(--pistachio-soft) !important;
+    color: var(--pistachio-dark) !important;
+    transform: translateY(-2px);
+}
+
+.page-item.active .page-link {
+    background-color: var(--pistachio) !important;
+    color: var(--white) !important;
+    box-shadow: 0 4px 10px rgba(147, 197, 114, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   3. BACK OFFICE - ADMIN INTERACTIVITY
+   -------------------------------------------------------------------------- */
+
+/* Admin Tables */
+.table-hover tbody tr:hover {
+    background-color: var(--pistachio-soft) !important;
+    transform: scale(1.005);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+    position: relative;
+}
+
+.avatar img {
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.table-hover tbody tr:hover .avatar img {
+    transform: scale(1.1);
+    border-color: var(--pistachio);
+}
+
+/* Admin Cards */
+.card {
+    border: none;
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* Action Buttons */
+.btn-icon-only {
+    transition: var(--transition);
+}
+
+.btn-icon-only:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* Alerts */
+.alert {
+    border-left: 5px solid;
+    border-radius: 10px;
+    animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.alert-success {
+    border-color: var(--pistachio-dark);
+    background-color: var(--pistachio-soft);
+    color: var(--dark);
+}
